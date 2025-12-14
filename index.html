@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunar Stocks Dashboard 🌙📈</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/index.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌙 Lunar Stocks Dashboard 📈</h1>
+            <p>Exploring the mystical connection between moon phases and tech stock performance</p>
+        </header>
+
+        <div class="controls">
+            <select id="stockSelect">
+                <option value="AAPL">Apple (AAPL)</option>
+                <option value="GOOGL">Google (GOOGL)</option>
+                <option value="MSFT">Microsoft (MSFT)</option>
+                <option value="TSLA">Tesla (TSLA)</option>
+                <option value="NVDA">NVIDIA (NVDA)</option>
+            </select>
+            <button id="refreshBtn">Refresh Data</button>
+        </div>
+
+        <div class="dashboard">
+            <div class="card">
+                <h3>Current Moon Phase</h3>
+                <div id="currentMoon" class="moon-display">
+                    <div class="moon-icon">🌙</div>
+                    <div class="moon-info">
+                        <span id="moonPhase">Loading...</span>
+                        <span id="moonIllumination">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Stock Performance by Moon Phase</h3>
+                <canvas id="phaseChart"></canvas>
+            </div>
+
+            <div class="card wide">
+                <h3>Stock Price vs Moon Cycle (Last 30 Days)</h3>
+                <canvas id="timelineChart"></canvas>
+            </div>
+
+            <div class="card">
+                <h3>Lunar Trading Insights</h3>
+                <div id="insights">
+                    <div class="insight-item">
+                        <span class="label">Best Moon Phase:</span>
+                        <span id="bestPhase">-</span>
+                    </div>
+                    <div class="insight-item">
+                        <span class="label">Worst Moon Phase:</span>
+                        <span id="worstPhase">-</span>
+                    </div>
+                    <div class="insight-item">
+                        <span class="label">Full Moon Effect:</span>
+                        <span id="fullMoonEffect">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Data sources: Alpha Vantage (stocks) & Lunar API (moon phases)</p>
+            <p>⚠️ This is for entertainment purposes only. Please don't make investment decisions based on moon phases!</p>
+        </footer>
+    </div>
+
+    <script src="api/stocks.js"></script>
+    <script src="api/moon.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
